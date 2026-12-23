@@ -1,4 +1,5 @@
 import privacyGraphic from '../assets/privacy-first-age-verification.png'
+import zkProofGraphic from '../assets/zero-knowledge-proofs-explained.png'
 import SectionHeader from './SectionHeader'
 import { ArrowUpRightIcon } from './Icons'
 
@@ -22,6 +23,17 @@ const contributions: Contribution[] = [
     linkUrl: 'https://lnkd.in/p/gxJKPVaf',
     image: privacyGraphic,
     imageAlt: 'An 18+ verification badge beside an ID card with the date of birth hidden.',
+  },
+  {
+    tag: 'Web3 · Privacy',
+    title: 'Zero-Knowledge Proofs Explained',
+    description:
+      'Published a follow-up LinkedIn explainer showing how a zero-knowledge proof could verify that someone meets an 18+ age requirement while keeping their exact date of birth private. The accompanying graphic illustrates the difference between the private credential and the verification result.',
+    linkLabel: 'Read the LinkedIn post',
+    linkUrl: 'https://lnkd.in/p/gmq8tCKJ',
+    image: zkProofGraphic,
+    imageAlt:
+      'A shield protects an ID card with its birth date hidden, while a separate badge displays a verified 18+ result.',
   },
 ]
 
