@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import privacyGraphic from '../assets/privacy-first-age-verification.png'
 import zkProofGraphic from '../assets/zero-knowledge-proofs-explained.png'
 import SectionHeader from './SectionHeader'
@@ -47,10 +48,21 @@ const Contributions = () => {
           subtitle="Explaining complex ideas in plain language, so more people can understand them."
         />
         <div className="contributions-grid">
-          {contributions.map((item) => (
-            <article key={item.title} className="feature-card reveal">
+          {contributions.map((item, index) => (
+            <article
+              key={item.title}
+              className="post-card reveal"
+              style={{ '--delay': `${index * 90}ms` } as CSSProperties}
+            >
               {item.image && (
-                <div className="feature-media">
+                <a
+                  href={item.linkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="post-media"
+                  tabIndex={-1}
+                  aria-hidden
+                >
                   <img
                     src={item.image}
                     alt={item.imageAlt}
@@ -58,19 +70,23 @@ const Contributions = () => {
                     width={1254}
                     height={1254}
                   />
-                </div>
+                  <span className="post-tag">{item.tag}</span>
+                </a>
               )}
-              <div className="feature-body">
-                <span className="feature-tag">{item.tag}</span>
+              <div className="post-body">
+                <div className="post-meta">
+                  <span className="post-index">{String(index + 1).padStart(2, '0')}</span>
+                  <span>{index === 0 ? 'LinkedIn explainer' : 'Follow-up explainer'}</span>
+                </div>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
                 <a
                   href={item.linkUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-light"
+                  className="post-link"
                 >
-                  {item.linkLabel} <ArrowUpRightIcon />
+                  {item.linkLabel} <ArrowUpRightIcon size={16} />
                 </a>
               </div>
             </article>
